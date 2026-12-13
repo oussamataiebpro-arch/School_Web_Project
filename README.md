@@ -7,6 +7,8 @@ It has two parts:
 1. **Learning site**: pages about several programming languages, with a quiz and forms.
 2. **Concours** (`Concours/`): a yes/no question contest backed by MySQL. *Scores are not yet saved after a game.*
 
+> **Note:** there is no online demo. To try the project, run it locally by following [Getting started](#getting-started).
+
 ## Features
 
 ### Learning site
