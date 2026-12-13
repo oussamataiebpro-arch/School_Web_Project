@@ -1,10 +1,10 @@
 <?php
 require_once 'outils.php';
 $pdo = connexionBdd();
-$requete = $pdo->query('SELECT * RAND() AS hasard FROM question ORDER BY hasard LIMIT 1'
+$requete = $pdo->query('SELECT *, RAND() AS hasard FROM question ORDER BY hasard LIMIT 1'
 );
 $question = $requete->fetch();
->?
+?>
 
 <!DOCTYPE html>
 <html lang="fr">
@@ -19,7 +19,7 @@ $question = $requete->fetch();
         <a href="index.php">Accueil</a>
     </p>
     <?php if ($question): ?>
-        <form method="post" action="hasard.php"> 
+        <form method="post" action="hasard-resultat.php"> 
             <p><?= htmlspecialchars($question['texte']) ?></p>
             <input type="hidden" name="id_question" value="<?= htmlspecialchars($question['id']) ?>">
             <button type="submit" name="reponse" value="Oui">Oui</button>

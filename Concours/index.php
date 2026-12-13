@@ -1,5 +1,14 @@
 <?php
 require_once 'outils.php';
+$pdo = connexionBdd();
+$requete = $pdo->query('
+    SELECT joueur.pseudo, partie.score
+    FROM partie
+    JOIN joueur ON partie.joueur_id = joueur.id
+    ORDER BY partie.score DESC
+    LIMIT 5
+');
+$topScores = $requete->fetchAll();
 ?>
 
 

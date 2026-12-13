@@ -1,5 +1,14 @@
 <?php
 require_once 'outils.php';
+
+// Accès protégé par mot de passe (variable ADMIN_PASS)
+$motDePasse = getenv('ADMIN_PASS');
+if (!$motDePasse || !hash_equals($motDePasse, $_SERVER['PHP_AUTH_PW'] ?? '')) {
+    header('WWW-Authenticate: Basic realm="Administration"');
+    http_response_code(401);
+    die('Accès refusé.');
+}
+
 $pdo = connexionBdd();
 $requete = $pdo->query("SELECT * FROM question");
 $questions = $requete->fetchAll();
@@ -20,7 +29,7 @@ $questions = $requete->fetchAll();
                 <th>ID</th>
                 <th>Question</th>
                 <th>Réponse correcte</th>
-                <th>Réponse 1</th>
+                <th>Points</th>
             </tr>
         </thead>
         <tbody>

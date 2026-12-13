@@ -22,7 +22,7 @@ $suggestion = $pages[$categorie] ?? ["label" => "page d’accueil", "url" => "in
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>ProgWeb - Résultat contact</title>
-    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="Style.css" />
   </head>
   <body>
     <header class="site-header">

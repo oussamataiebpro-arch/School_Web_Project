@@ -9,7 +9,7 @@ if ($idQuestion == null || $reponseUser == null) {
 }
 $requete = $pdo->prepare('
 SELECT * FROM question WHERE id = :id
-')
+');
 $requete->execute([
     'id' => $idQuestion
 ]);
@@ -30,7 +30,7 @@ $question = $requete->fetch();
     <?php if ($question): ?>
         <p>Question : <?= htmlspecialchars($question['texte']) ?></p>
         <p>Votre réponse : <?= htmlspecialchars($reponseUser) ?></p>
-        <?php if ($reponseUser === $question['reponse_correcte']): ?>
+        <?php if (strcasecmp($reponseUser, $question['reponse_correcte']) === 0): ?>
             <p>Felicitations, votre réponse est correcte !</p>
         <?php else: ?>
             <p>Erreur 101 : Votre réponse est incorrecte.</p>

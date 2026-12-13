@@ -1,5 +1,10 @@
 <?php
 
+// Configuration propre au serveur (non versionnée)
+if (file_exists(__DIR__ . '/config.php')) {
+    require_once __DIR__ . '/config.php';
+}
+
 /**
  * Initialise et configure la connexion à la base de données MySQL via PDO.
  * Cette fonction récupère les identifiants de connexion depuis les variables 

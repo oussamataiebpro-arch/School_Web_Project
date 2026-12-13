@@ -1,0 +1,2 @@
+# Ne pas exposer le dossier Git
+RedirectMatch 404 /\.git
